@@ -146,6 +146,8 @@ python scripts/eval_journey.py data/journey_scenarios.jsonl
 | **Adversarial reasoning eval** | `data/adversarial_eval_cases.jsonl`, reasoning veto in `scoring.py` |
 | **pass@k / worst-of-k** | `scripts/eval_reliability.py`, `scripts/ablate_rlvr.py` |
 | **Frontier API baseline** | `scripts/eval_frontier.py` (reuses `cyber-agent/.env`) |
+| **POC synthetic suite** | `scripts/generate_poc_suite.py`, `docs/poc-data-suite.md` |
+| **Frontier teacher RLVR** | `scripts/rlvr_collect_frontier.py`, `scripts/poc_data_pipeline.py` |
 | **Officer gold template** | `data/officer_gold_template.jsonl`, `data/officer_gold_README.md` |
 | Journey / conversation eval | `eval_journey.py`, `data/journey_scenarios.jsonl` |
 | RLVR-lite + CUDA GRPO | `rlvr_collect.py`; `train_grpo.py` with `.[cuda]` |

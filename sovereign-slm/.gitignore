@@ -7,8 +7,6 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .DS_Store
-.env
-.env.*
 
 outputs/adapters/*
 !outputs/adapters/.gitkeep
