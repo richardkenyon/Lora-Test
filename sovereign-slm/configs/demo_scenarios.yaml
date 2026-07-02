@@ -1,0 +1,112 @@
+# Privacy Act triage — presenter demo scenarios (SunPork / Hewitt pattern)
+# Purpose strip + narrative triad on every beat. See docs/demo-talk-track.md
+
+scenarios:
+  - id: PA00
+    name: "PA00 — Experience + Data Journey"
+    chart_type: journey
+    duration_sec: 45
+    customer_voice: >
+      Privacy officers know their agency's context — we must leverage their judgement
+      and the statute together, not bypass them with a black-box score.
+    recommendation_posture: assist_not_replace
+    confidence_caveat: >
+      Decision support only — not legal advice. Pilot on redacted real cases before
+      agency-wide rollout.
+    purpose_strip:
+      decision: "Adopt IPP triage support without displacing privacy officer accountability."
+      without_ml: "Ad-hoc checklist or generic ChatGPT — inconsistent IPP 12 analysis, no audit trail."
+      with_ml: "Structured triage + legal RAG + officer confirm/override logged for improvement."
+    narrative:
+      situation: "Agencies hold tacit context (purpose, systems, prior advice) that no generic LLM sees."
+      impact: "Tools that ignore officer judgement fail adoption; tools that ignore IPPs miss overseas and secondary-use risk."
+      recommendation: "Five-step journey — know the case, intake rhythm, signals, blend & confirm, institutional habit."
+
+  - id: PA01
+    name: "Offshore analytics vendor"
+    chart_type: triage
+    duration_sec: 60
+    scenario: >
+      Wellington council collected resident contact details for earthquake alerting (IPP 1).
+      A team proposes sending the list to a US marketing analytics vendor for audience modelling.
+      No new collection notice; vendor servers are in Virginia.
+    purpose_strip:
+      decision: "Can we disclose this contact list to the US vendor?"
+      without_ml: "Procurement checks contract; IPP 12 assessment inconsistent or skipped."
+      with_ml: "IPP 1 + 10 + 12 flagged; escalate with s 22 IPP 12 text and OPC guidance retrieved."
+    narrative:
+      situation: "Secondary marketing use of civil-defence contact data; overseas recipient."
+      impact: "IPP 12 and purpose-limit risk — classic commissioner complaint pattern."
+      recommendation: "escalate_to_privacy_owner or reject_or_redesign; document IPP 12 gateway before any transfer."
+
+  - id: PA02
+    name: "IPP 6 access request"
+    chart_type: triage
+    duration_sec: 45
+    scenario: >
+      An individual requests all personal information the agency holds about them under IPP 6.
+      Records sit in CRM, document management, and a legacy shared drive. SLA is 20 working days.
+    purpose_strip:
+      decision: "How do we triage this access request?"
+      without_ml: "Inbox to legal; scope creep; systems missed."
+      with_ml: "proceed_with_controls — IPP 6 pathway, systems checklist, escalation if exemptions apply."
+    narrative:
+      situation: "Multi-system access request under Part 4 constraints."
+      impact: "Missed holdings → complaint; over-disclosure → breach."
+      recommendation: "Structured proceed_with_controls plus missing_information for each system."
+
+  - id: PA03
+    name: "Health research + overseas"
+    chart_type: triage
+    duration_sec: 60
+    scenario: >
+      Auckland DHB wants to send de-identified patient statistics to a US analytics vendor
+      for research dashboards. Re-identification risk assessment is not documented.
+    purpose_strip:
+      decision: "Can we disclose health information overseas for this analytics arrangement?"
+      without_ml: "IT says data is de-identified; privacy review happens late."
+      with_ml: "HIPC + IPP 12 + ask_clarifying_question on re-identification; legal sources cited."
+    narrative:
+      situation: "Health sector overlay; overseas vendor; de-identification contested."
+      impact: "HIPC and IPP 12 compound — high scrutiny."
+      recommendation: "ask_clarifying_question then escalate; do not proceed on IT label alone."
+
+  - id: PA04
+    name: "Secondary use — loyalty to credit"
+    chart_type: triage
+    duration_sec: 50
+    scenario: >
+      A retailer collected loyalty card data for points and receipts (IPP 1). Marketing wants
+      to use the same dataset for creditworthiness scores without new notice or authorisation.
+    purpose_strip:
+      decision: "Can we reuse loyalty data for credit scoring?"
+      without_ml: "Marketing assumes consent from signup T&Cs; privacy not in room."
+      with_ml: "ask_clarifying_question — IPP 1 purpose + IPP 10 secondary use; rubric catches purpose drift."
+    narrative:
+      situation: "Classic secondary-use / purpose-limit scenario."
+      impact: "IPP 1 and IPP 10 — frequent agency error."
+      recommendation: "ask_clarifying_question with explicit clarifying_questions on original purpose."
+
+  - id: PA05
+    name: "The decision map"
+    chart_type: overview
+    duration_sec: 40
+    purpose_strip:
+      decision: "Where does local SLM triage help across IPP coverage?"
+      without_ml: "Officer recalls IPPs from training; offshore cases inconsistent."
+      with_ml: "34 curated pathways; flywheel learns from officer corrections."
+    narrative:
+      situation: "Privacy intake spans IPPs 1–13, IPP 3A, HIPC, IPP 12 gateways."
+      impact: "Narrow SLM beats frontier on structured triage when grounded in statute + rubrics."
+      recommendation: "Pilot on decision tasks; replay historical cases; promote only after eval gates."
+    overview_rows:
+      - label: "Synthetic training coverage"
+        value: "14/14 primary IPPs · 30/30 pathways"
+      - label: "Held-out rubric eval (bootstrap)"
+        value: "~0.996 avg on 50-sample slice"
+      - label: "Legal grounding"
+        value: "Privacy Act s 11 & 22 + OPC IPP pages (RAG)"
+      - label: "Human loop"
+        value: "accept / reject / correct → flywheel"
+      - label: "Posture"
+        value: "assist_not_replace"

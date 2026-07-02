@@ -1,0 +1,33 @@
+# MLX LoRA — Qwen3-8B (32+ GB unified memory recommended)
+# See: https://github.com/ml-explore/mlx-lm
+
+model: "mlx-community/Qwen3-8B-4bit"
+data: "data"
+train: true
+fine_tune_type: lora
+num_layers: 16
+batch_size: 1
+iters: 400
+val_batches: 25
+learning_rate: 8.0e-6
+steps_per_report: 10
+steps_per_eval: 50
+save_every: 100
+max_seq_length: 1024
+grad_checkpoint: true
+seed: 42
+
+lora_parameters:
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"
+  rank: 16
+  scale: 20.0
+  dropout: 0.0
+
+adapter_path: "outputs/adapters"

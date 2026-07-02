@@ -1,0 +1,59 @@
+# Public Tacit Intelligence sources archived in this repo.
+# Refresh with: python scripts/mirror_tacit_public.py
+#
+# We archive only publicly accessible marketing, docs, and articles —
+# not proprietary platform code, customer data, or gated content.
+
+updated: "2026-07-02"
+
+sources:
+  website:
+    - url: https://www.tacitintelligence.co/
+      path: archive/tacit/website/home.md
+      type: marketing
+    - url: https://www.tacitintelligence.co/about
+      path: archive/tacit/website/about.md
+      type: marketing
+    - url: https://www.tacitintelligence.co/methodology
+      path: archive/tacit/website/methodology.md
+      type: marketing
+    - url: https://www.tacitintelligence.co/case-studies
+      path: archive/tacit/website/case-studies.md
+      type: marketing
+    - url: https://www.tacitintelligence.co/case-studies/nourish
+      path: archive/tacit/website/case-studies-nourish.md
+      type: case-study
+    - url: https://www.tacitintelligence.co/case-studies/otago-polytechnic
+      path: archive/tacit/website/case-studies-otago-polytechnic.md
+      type: case-study
+
+  docs:
+    - url: https://docs.tacitintelligence.co/
+      path: archive/tacit/docs/home.md
+      type: product-docs
+    - url: https://docs.tacitintelligence.co/core-concepts
+      path: archive/tacit/docs/core-concepts.md
+      type: product-docs
+    - url: https://docs.tacitintelligence.co/scenario-types/overview
+      path: archive/tacit/docs/scenario-types-overview.md
+      type: product-docs
+    - url: https://docs.tacitintelligence.co/scenario-types/decision-tasks
+      path: archive/tacit/docs/scenario-types-decision-tasks.md
+      type: product-docs
+
+  articles:
+    - url: https://www.linkedin.com/pulse/sovereign-ai-can-built-right-here-nz-fraction-cost-kale-panoho-0cwwf/
+      path: archive/tacit/articles/kale-panoho-sovereign-ai-nz.md
+      type: public-article
+      author: Kale Panoho (Tacit Intelligence)
+
+not_archived:
+  - "Tacit MCP server (product; not public source)"
+  - "Scenario Designer / hosted training UI (gated product)"
+  - "Customer-specific scenario libraries and PHI"
+  - "Proprietary synthetic-data generation pipeline (described, not published)"
+
+experiment:
+  name: nz-privacy-act-slm
+  implementation_repo: ../sovereign-slm
+  docs: experiments/nz-privacy-act-slm/

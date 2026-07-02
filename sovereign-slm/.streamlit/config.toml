@@ -1,0 +1,10 @@
+[server]
+# Avoid reload thrashing while MLX-heavy modules import (install watchdog for auto-reload)
+fileWatcherType = "poll"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = true

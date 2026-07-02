@@ -1,0 +1,50 @@
+base_model: "mlx-community/Qwen3-1.7B-4bit"
+train_config: "configs/qwen3_lora_flywheel.yaml"
+
+train:
+  iters: 200
+  merge_feedback: true
+
+eval:
+  use_rag: true
+  rag_top_k: 5
+
+promotion:
+  min_test_rubric_avg: 0.90
+  min_improvement: 0.0
+  max_samples_test: 150
+  max_samples_feedback: 50
+  max_samples_novel: 0          # 0 = all novel eval cases
+  min_novel_rubric_avg: 0.75
+  min_novel_decision_match: 0.65
+  min_worst_of_k_avg: 0.70
+  require_novel_eval: true
+  require_reliability: true
+
+reliability:
+  enabled: true
+  draws: 4
+  temperature: 0.7
+  max_samples: 10
+  pass_threshold: 0.90
+
+reviewer:
+  dual_review: false   # true → CORRECT events need second reviewer before ingest
+
+curriculum:
+  ood_repeats: 3       # duplicate OOD rows in training queue
+  rlvr_draws_per_ood: 2
+
+rlvr:
+  draws: 4
+  temperature: 0.7
+  min_reward: 0.80
+
+grpo:
+  enabled: false       # set true on CUDA machine to run optional GRPO after SFT
+  rubrics_path: "data/rubrics.jsonl"
+  model_name: "Qwen/Qwen3-1.7B"
+  max_samples: 50
+  num_generations: 4
+  max_steps: 30
+  lora_rank: 16
